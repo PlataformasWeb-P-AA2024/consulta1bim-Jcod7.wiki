@@ -33,8 +33,3 @@ NoSQL (acrónimo de "Not Only SQL") se refiere a una categoría de sistemas de g
    - Las bases de datos NoSQL priorizan la disponibilidad y la tolerancia a fallos sobre la consistencia estricta.
    - Ofrecen mayor disponibilidad incluso en situaciones de partición de red o fallos de nodos.
 
-## Bibliografía:
-
-- Documentación oficial de MongoDB
-- Curso de MongoDB en OpenWebinars
-
