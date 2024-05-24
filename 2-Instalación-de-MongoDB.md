@@ -73,7 +73,7 @@ Tu terminal debería responder con la versión de mongosh que tienes instalada.
 Habilita e inicia el servicio MongoDB:
 
 ```bash
-sudo systemctl enable mongodb
+sudo systemctl enable mongod
 ```
 
 ## 6. Descarga e instalación MongoDB Compass
