@@ -69,3 +69,32 @@ mongosh --version
 ![](https://raw.githubusercontent.com/PlataformasWeb-P-AA2024/consulta1bim-Jcod7/main/img/mongo%20versi%C3%B3n.png)
 
 Tu terminal debería responder con la versión de mongosh que tienes instalada.
+
+## 6. Descarga e instalación MongoDB Compass
+
+### 1. Descarga MongoDB Compass.
+
+```bash
+wget https://downloads.mongodb.com/compass/mongodb-compass_1.43.0_amd64.deb
+```
+
+### 2. Instalación MongoDB Compass
+
+```bash
+sudo dpkg -i mongodb-compass_1.43.0_amd64.deb
+```
+### 3. Iniciar MongoDB Compass
+
+```bash
+mongodb-compass
+```
+
+## 7. Bibliográfica 
+
+https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/#std-label-install-mdb-community-ubuntu
+https://www.mongodb.com/docs/compass/current/install/
+https://www.purestorage.com/es/knowledge/what-is-mongodb.html
+
+
+
+
