@@ -35,7 +35,7 @@ Emita el siguiente comando para recargar la base de datos del paquete local:
 ```bash
 sudo apt-get update
 ```
-https://raw.githubusercontent.com/PlataformasWeb-P-AA2024/consulta1bim-Jcod7/main/img/cargar%20base%20datos%20.png
+![](https://raw.githubusercontent.com/PlataformasWeb-P-AA2024/consulta1bim-Jcod7/main/img/cargar%20base%20datos%20.png)
 
 ## 4. Instalar los paquetes de MongoDB
 
