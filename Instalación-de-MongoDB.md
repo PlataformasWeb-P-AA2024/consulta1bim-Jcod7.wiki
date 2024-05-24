@@ -1,40 +1,31 @@
-# Procedimiento
+# Instalación de MongoDB Community Edition
 
-## 1. Importe la clave pública utilizada por el sistema de gestión de paquetes.
+## 1. Importar la clave pública utilizada por el sistema de gestión de paquetes
 
-Desde una terminal, ejecuta el siguiente comando para importar la clave GPG pública de MongoDB desde [este enlace](https://www.mongodb.org/static/pgp/server-7.0.asc):
-
-```bash
-wget -qO- https://www.mongodb.org/static/pgp/server-7.0.asc | sudo tee /etc/apt/trusted.gpg.d/server-7.0.asc
-```
-
-El comando anterior escribe la clave GPG en la `/etc/apt/trusted.gpg.d` carpeta de tu sistema e imprime la clave en tu terminal. No es necesario copiar ni guardar la clave que se imprime en el terminal.
-
-Si recibes un error indicando que gnupg no está instalado, realiza los siguientes pasos:
-
-- Instala gnupg y sus bibliotecas requeridas usando el siguiente comando:
+Desde una terminal, instala gnupg y curl si aún no están disponibles:
 
 ```bash
-sudo apt-get install gnupg
+sudo apt-get install gnupg curl
 ```
 
-- Vuelve a intentar importar la clave:
+Para importar la clave pública GPG de MongoDB, ejecuta el siguiente comando:
 
 ```bash
-wget -qO- https://www.mongodb.org/static/pgp/server-7.0.asc | sudo tee /etc/apt/trusted.gpg.d/server-7.0.asc
+curl -fsSL https://www.mongodb.org/static/pgp/server-7.0.asc | \
+   sudo gpg -o /usr/share/keyrings/mongodb-server-7.0.gpg \
+   --dearmor
 ```
 
-## 2. Cree un archivo de lista para MongoDB.
+## 2. Crear un archivo de lista para MongoDB
 
-Crea el archivo de lista `/etc/apt/sources.list.d/mongodb-org-7.0.list` para tu versión de Ubuntu.
+Crea el archivo de lista `/etc/apt/sources.list.d/mongodb-org-7.0.list` para tu versión de Ubuntu 22.04.
 
-- Para Ubuntu 22.04 (Jammy):
 
 ```bash
-echo "deb [ arch=amd64,arm64 ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list
+echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-7.0.gpg ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-7.0.list
 ```
 
-## 3. Vuelva a cargar la base de datos del paquete local.
+## 3. Vuelva a cargar la base de datos del paquete local
 
 Emita el siguiente comando para recargar la base de datos del paquete local:
 
@@ -42,34 +33,33 @@ Emita el siguiente comando para recargar la base de datos del paquete local:
 sudo apt-get update
 ```
 
-## 4. Instale el paquete `mongosh`.
+## 4. Instalar los paquetes de MongoDB
 
-`mongosh` admite OpenSSL. También puede configurarlo `mongosh` para utilizar la instalación de OpenSSL de su sistema.
+Puedes instalar la última versión estable de MongoDB o una versión específica de MongoDB.
 
-- Para instalar la última versión estable de `mongosh` con las bibliotecas OpenSSL incluidas:
-
-```bash
-sudo apt-get install -y mongodb-mongosh
-```
-
-- Para instalar `mongosh` con sus bibliotecas OpenSSL 1.1:
+- **Instalar la última versión de MongoDB:**
 
 ```bash
-sudo apt-get install -y mongodb-mongosh-shared-openssl11
+sudo apt-get install -y mongodb-org
 ```
 
-- Para instalar `mongosh` con sus bibliotecas OpenSSL 3.0:
+- **Opcional:** Aunque puedes especificar cualquier versión disponible de MongoDB, apt-get actualizará los paquetes cuando haya una versión más reciente disponible. Para evitar actualizaciones no deseadas, puedes fijar el paquete en la versión instalada actualmente:
 
 ```bash
-sudo apt-get install -y mongodb-mongosh-shared-openssl3
+echo "mongodb-org hold" | sudo dpkg --set-selections
+echo "mongodb-org-database hold" | sudo dpkg --set-selections
+echo "mongodb-org-server hold" | sudo dpkg --set-selections
+echo "mongodb-mongosh hold" | sudo dpkg --set-selections
+echo "mongodb-org-mongos hold" | sudo dpkg --set-selections
+echo "mongodb-org-tools hold" | sudo dpkg --set-selections
 ```
 
-## 5. Confirme que `mongosh` se instaló correctamente.
+## 5. Confirme que mongosh se instaló correctamente
 
-Para confirmar que `mongosh` se instaló correctamente, ejecute el siguiente comando:
+Para confirmar que mongosh se instaló correctamente, ejecute el siguiente comando:
 
 ```bash
 mongosh --version
 ```
 
-Tu terminal debería responder con la versión de `mongosh` que tienes instalada.
+Tu terminal debería responder con la versión de mongosh que tienes instalada.
