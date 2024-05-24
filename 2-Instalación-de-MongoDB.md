@@ -95,9 +95,10 @@ mongodb-compass
 
 ## 7. Bibliográfica 
 
-https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/#std-label-install-mdb-community-ubuntu
-https://www.mongodb.com/docs/compass/current/install/
-https://www.purestorage.com/es/knowledge/what-is-mongodb.html/
+
+[Instalación de MongoDB en Ubuntu](https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/#std-label-install-mdb-community-ubuntu)
+[Instalación de MongoDB Compass](https://www.mongodb.com/docs/compass/current/install/)
+[¿Qué es MongoDB? - Pure Storage](https://www.purestorage.com/es/knowledge/what-is-mongodb.html)
 
 
 
