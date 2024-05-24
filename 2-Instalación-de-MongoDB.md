@@ -75,6 +75,9 @@ Habilita e inicia el servicio MongoDB:
 ```bash
 sudo systemctl enable mongod
 ```
+```bash
+sudo systemctl start mongod
+```
 
 ## 6. Descarga e instalación MongoDB Compass
 
