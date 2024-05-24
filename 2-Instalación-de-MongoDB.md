@@ -97,9 +97,9 @@ mongodb-compass
 
 https://www.mongodb.com/docs/manual/tutorial/install-mongodb-on-ubuntu/#std-label-install-mdb-community-ubuntu
 https://www.mongodb.com/docs/compass/current/install/
-https://www.purestorage.com/es/knowledge/what-is-mongodb.html
+https://www.purestorage.com/es/knowledge/what-is-mongodb.html/
 
-*
+
 
 
 
