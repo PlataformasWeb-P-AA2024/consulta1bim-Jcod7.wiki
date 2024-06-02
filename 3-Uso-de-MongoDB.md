@@ -3,7 +3,7 @@
 Si tienes MongoDB instalado localmente, puedes abrir la consola ejecutando el comando en tu terminal para conectar al servidor MongoDB.
 
 ``` bash
-mongo
+mongod
 ```
 
 ## Crear una Base de Datos:
